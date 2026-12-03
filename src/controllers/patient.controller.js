@@ -6,9 +6,9 @@ const { MESSAGES } = require("../utils/constants");
 
 
 const createPatient = async (req, res) => {
-   const {name, phone, gender, patientCode, doctor, hasDiabetes, hasBloodPressure, hasSensitive, otherNotes} = req.body;
+   const {name, phone, gender, patientCode, hasDiabetes, hasBloodPressure, hasSensitive, otherNotes} = req.body;
      const newPatient = {
-        name, phone, gender, patientCode, doctor,
+        name, phone, gender, patientCode,
         hasDiabetes, hasBloodPressure, hasSensitive, otherNotes
      };
    try {
@@ -62,9 +62,9 @@ const getPatients = async (req, res) => {
 
 const updatePatients = async (req, res) => {
     const {id} = req.params;
-    const {name, phone, gender, doctor, hasDiabetes, hasBloodPressure, hasSensitive, otherNotes} = req.body;
+    const {name, phone, gender, hasDiabetes, hasBloodPressure, hasSensitive, otherNotes} = req.body;
       const newPatient = {
-        name, phone, gender, id, doctor,
+        name, phone, gender, id,
         hasDiabetes, hasBloodPressure, hasSensitive, otherNotes
       };
     try {

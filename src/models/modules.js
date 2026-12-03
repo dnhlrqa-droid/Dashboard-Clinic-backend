@@ -38,7 +38,6 @@ const userSchema = new mongoose.Schema({
 
 const patientSchema = new mongoose.Schema({
   name: { type: String, required: true, trim: true },
-  doctor: { type: String, required: true, trim: true },
   phone: { type: String, required: true, trim: true },
   patientCode: { type: String, required: true, unique: true, trim: true},
   gender: { type: String, enum: ['Male', 'Female'], required: true },

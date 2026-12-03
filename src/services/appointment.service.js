@@ -3,6 +3,7 @@ const AppError = require("../middlewares/AppError");
 const { appointmentValidated, updateAppointmentStatusValidated, paramsIdValidated } = require("../validation/appointmentValidation");
 const { checkAppointmentConflict } = require("../utils/generators");
 const { MESSAGES } = require("../utils/constants");
+const cron  = require("node-cron");
 
 
 async function getAllAppointmentService(querySearch, page, limit) {
@@ -80,12 +81,20 @@ async function appointmentsTodayService(Filter) {
             $gte: startOfToday,
             $lte: endOfToday    
         },
+        status: {$ne: "Completed"},
         ...Filter
     })
     .populate('patientId', 'name patientCode gender doctor')
     .sort({ appointmentDate: -1 });
 
-    return todayAppointments
+    cron.schedule('* * * * *', async () => {
+         await APPOINTMENT_DB.updateMany(
+            {status: "Pending", appointmentDate: {$lte: new Date().getTime() - 30 * 60 * 1000}},
+            {$set: {status: "no-show"}}
+        );
+    });
+
+    return todayAppointments;
 };
 
 async function toggleAppointmentStatusService({id, status}) {

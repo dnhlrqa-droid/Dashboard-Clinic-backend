@@ -10,8 +10,9 @@ const { MESSAGES } = require("../utils/constants");
 
 async function createPatientService(newPatient) {
     
-    const validetedInputs = await patientValideted.safeParseAsync(newPatient);
+    const validetedInputs = patientValideted.safeParse(newPatient);
     if (!validetedInputs.success) {
+        console.log(validetedInputs.error.issues.map(i => i));
       const errorMessage = validetedInputs.error.issues.map(i => i.message).join(", ");
       throw new AppError(errorMessage, 400);
     }
@@ -26,14 +27,13 @@ async function createPatientService(newPatient) {
     };
     const dataPatient = {
      name: result.name,
-     doctor: result.doctor,
      phone: result.phone,
      gender: result.gender,
      patientCode: patientCode,
      medicalHistory: newMedicalHistory,
     };
 
-    const patient = await PATIENT_DB.findOne({phone: dataPatient.phone});
+    const patient = await PATIENT_DB.findOne({patientCode: patientCode});
     if(patient)  throw new AppError(MESSAGES.ERROR_PATIENT_EXISTS, 400);
 
     const newUser = await PATIENT_DB.create(dataPatient);
@@ -78,7 +78,6 @@ async function updatePatientsService(newPatient) {
           name: resultValideted.name,
           phone: resultValideted.phone,
           gender: resultValideted.gender,
-          doctor: resultValideted.doctor,
            medicalHistory: newMedicalHistory,
         };
 
