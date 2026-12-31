@@ -6,6 +6,7 @@
 const MESSAGES = {
   // success
   SUCCESS_LOGIN: 'Logged in successfully.',
+  SUCCESS_LOGOUT: 'Logout successful.',
   SUCCESS_GET_PATIENT: 'Patients has been successfully.',
   SUCCESS_CREATE_PATIENT: 'Created patient successfully.',
   SUCCESS_UPDATE_PATIENT: 'Patient data has been successfully updated.',
