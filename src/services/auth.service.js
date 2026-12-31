@@ -46,10 +46,16 @@ async function loginService(user) {
         id: User._id,
         role: User.role,
     },
-    process.env.JWT_SECRET
-);
+    process.env.JWT_SECRET,
+    { expiresIn: "1m"}
+   );
+   const refreshToken = jwt.sign(
+    {id: User._id,},
+    process.env.JWT_REFRESH_SECRET,
+    {expiresIn: "7d"}
+   )
 
-    return {accessToken};
+    return {accessToken, refreshToken};
 };
 
 async function updateAdminUserService({id, name, email, role, phone}) {

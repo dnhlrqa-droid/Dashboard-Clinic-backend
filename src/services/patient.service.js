@@ -12,7 +12,6 @@ async function createPatientService(newPatient) {
     
     const validetedInputs = patientValideted.safeParse(newPatient);
     if (!validetedInputs.success) {
-        console.log(validetedInputs.error.issues.map(i => i));
       const errorMessage = validetedInputs.error.issues.map(i => i.message).join(", ");
       throw new AppError(errorMessage, 400);
     }
