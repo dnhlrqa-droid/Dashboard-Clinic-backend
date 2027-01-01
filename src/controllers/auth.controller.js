@@ -40,13 +40,13 @@ const loginController = async (req, res) => {
           httpOnly: true,
           secure: process.env.NODE_ENV === "production",
           sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
-          maxAge: 1 * 60 * 1000,
+          maxAge: 15 * 60 * 1000,
         });
         res.cookie("refreshToken", refreshToken, {
           httpOnly: true,
           secure: process.env.NODE_ENV === "production",
           sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
-          path: "api/auth/refresh-token",
+          path: "/api/auth/refresh-token",
           maxAge: 7 * 24 * 60 * 60 * 1000,
         });
         res.status(200).json({
@@ -74,7 +74,7 @@ const logout = async (req, res) => {
       res.clearCookie("token", cookiesOptions);
       res.clearCookie("refreshToken", {
         ...cookiesOptions,
-        path: "api/auth/refresh-token",
+        path: "/api/auth/refresh-token",
       });
 
       res.status(200).json({
@@ -212,7 +212,7 @@ const refreshToken = async (req, res) => {
           httpOnly: true,
           secure: process.env.NODE_ENV === "production",
           sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
-          maxAge: 1 * 60 * 1000,
+          maxAge: 15 * 60 * 1000,
         });
         res.status(200).json({
           status: true,
