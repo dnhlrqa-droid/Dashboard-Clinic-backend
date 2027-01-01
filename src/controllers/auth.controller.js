@@ -40,13 +40,12 @@ const loginController = async (req, res) => {
           httpOnly: true,
           secure: process.env.NODE_ENV === "production",
           sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
-          maxAge: 1 * 60 * 1000,
+          maxAge: 15 * 60 * 1000,
         });
         res.cookie("refreshToken", refreshToken, {
           httpOnly: true,
           secure: process.env.NODE_ENV === "production",
           sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
-          path: "api/auth/refresh-token",
           maxAge: 7 * 24 * 60 * 60 * 1000,
         });
         res.status(200).json({
@@ -74,7 +73,6 @@ const logout = async (req, res) => {
       res.clearCookie("token", cookiesOptions);
       res.clearCookie("refreshToken", {
         ...cookiesOptions,
-        path: "api/auth/refresh-token",
       });
 
       res.status(200).json({
@@ -207,12 +205,12 @@ const refreshToken = async (req, res) => {
         const user = await USERS_DB.findById(decoded.id)
         if(!user) return res.status(401).json({message: MESSAGES.ERROR_USER_NOT_EXISTS});
         if(!user.isActive) return res.status(403).json({message: MESSAGES.ERROR_ACCOUNT});
-        const accessToken = jwt.sign({id: user._id, role: user.role}, process.env.JWT_SECRET, {expiresIn: 1 * 60 * 1000});
+        const accessToken = jwt.sign({id: user._id, role: user.role}, process.env.JWT_SECRET, {expiresIn: "15m"});
         res.cookie("token", accessToken, {
           httpOnly: true,
           secure: process.env.NODE_ENV === "production",
           sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
-          maxAge: 1 * 60 * 1000,
+          maxAge: 15 * 60 * 1000,
         });
         res.status(200).json({
           status: true,

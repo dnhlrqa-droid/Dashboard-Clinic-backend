@@ -47,7 +47,7 @@ async function loginService(user) {
         role: User.role,
     },
     process.env.JWT_SECRET,
-    { expiresIn: "1m"}
+    { expiresIn: "15m"}
    );
    const refreshToken = jwt.sign(
     {id: User._id,},
